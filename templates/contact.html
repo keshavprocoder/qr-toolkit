@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+/* REMOVE unwanted background layer */
+.contact-wrapper {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.contact-title{
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.input-box{
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.input-box:focus{
+    box-shadow: 0 0 0 2px #22c55e;
+}
+
+.generate-btn{
+    width: 100%;
+    padding: 13px;
+    margin-top: 12px;
+    border-radius: 12px;
+    border: none;
+    font-weight: bold;
+    font-size: 15px;
+    color: white;
+    cursor: pointer;
+    background: linear-gradient(135deg,#16a34a,#22c55e);
+    transition: all .25s ease;
+}
+
+.generate-btn:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+
+.qr-result{
+    margin-top: 28px;
+    padding: 18px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.08);
+}
+
+.qr-result img{
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    width: 220px;
+}
+
+.download-btn{
+    margin-top: 16px;
+    padding: 11px 22px;
+    border-radius: 10px;
+    border: none;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    background: linear-gradient(135deg,#16a34a,#22c55e);
+    transition: all .25s ease;
+}
+
+.download-btn:hover{
+    transform: scale(1.05);
+}
+</style>
+
+    <div class="contact-title">Contact QR Generator</div>
+
+    <form method="POST" action="/contact">
+        <input class="input-box" name="name" placeholder="Full Name" required>
+        <input class="input-box" name="phone" placeholder="Phone Number" required>
+        <button class="generate-btn" type="submit">Generate Contact QR</button>
+    </form>
+
+    {% if qr_image %}
+    <div class="qr-result">
+        <img src="data:image/png;base64,{{ qr_image }}">
+
+        <br>
+
+        <a download="contact_qr.png"
+           href="data:image/png;base64,{{ qr_image }}">
+            <button class="download-btn">Download QR</button>
+        </a>
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

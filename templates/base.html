@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QR Toolkit</title>
+    <style>
+        /* ===== BODY & GRADIENT ===== */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(-45deg, #052e16, #065f46, #0f766e, #16a34a);
+            background-size: 600% 600%;
+            animation: gradientMove 8s ease-in-out infinite;
+            color: white;
+            text-align: center;
+        }
+
+        @keyframes gradientMove {
+            0% {background-position:0% 50%}
+            50% {background-position:100% 50%}
+            100% {background-position:0% 50%}
+        }
+
+    /* ===== NAVBAR ===== */
+        
+
+/* ===== NAVBAR BASE ===== */
+.navbar {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(12px);
+    background: rgba(0, 0, 0, 0.4);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ===== CONTAINER ===== */
+.nav-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* ===== LOGO ===== */
+.logo {
+    font-size: 30px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 1px;
+}
+
+/* ===== NAV LINKS ===== */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+    font-weight: 600 ;
+    letter-spacing: 0.5px;
+    position: relative;
+    padding: 6px 0;
+    transition: 0.3s ease;
+}
+
+/* Hover underline animation */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0%;
+    height: 2px;
+    background: #22c55e;
+    transition: 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* Active link */
+.nav-links a.active {
+    color: #22c55e;
+    font-weight: 600;
+}
+
+/* ===== MOBILE MENU ===== */
+.menu-toggle {
+    display: none;
+    font-size: 22px;
+    color: white;
+    cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-links {
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        flex-direction: column;
+        background: rgba(0,0,0,0.85);
+        padding: 20px;
+        display: none;
+        border-radius: 12px;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+}
+
+
+        /* ===== MAIN CONTAINER ===== */
+        .container {
+            margin: 120px auto 60px auto; /* top margin to clear navbar */
+            background: rgba(255, 255, 255, 0.10);
+            width: 420px;
+            padding: 45px;
+            border-radius: 22px;
+            backdrop-filter: blur(12px);
+            display: inline-block;
+        }
+
+        /* ===== INPUTS & BUTTONS ===== */
+        input, button, select {
+            padding: 10px;
+            margin: 6px;
+            border-radius: 8px;
+            border: none;
+            font-size: 15px;
+        }
+
+        button {
+            background: #00c6ff;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #007acc;
+        }
+
+        /* ===== QR IMAGE ===== */
+        img.qr-image {
+            margin-top: 15px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            max-width: 100%;
+        }
+        .credit-line {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 13px;
+            letter-spacing: 1px;
+            opacity: 0.75;
+            font-weight: 500;
+            text-shadow: 0 0 8px rgba(255,255,255,0.25);
+        }
+ 
+    </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+    <div class="nav-container">
+
+        <div class="logo">
+            QR Toolkit
+        </div>
+
+        <ul class="nav-links">
+    <li>
+        <a href="{{ url_for('home') }}"
+           class="{% if request.path == '/' %}active{% endif %}">
+           Generate
+        </a>
+    </li>
+
+    <li>
+        <a href="{{ url_for('custom') }}"
+           class="{% if request.path == '/custom' %}active{% endif %}">
+           Custom
+        </a>
+    </li>
+
+    <li>
+        <a href="{{ url_for('wifi') }}"
+           class="{% if request.path == '/wifi' %}active{% endif %}">
+           WiFi
+        </a>
+    </li>
+
+    <li>
+        <a href="{{ url_for('scan') }}"
+           class="{% if request.path == '/scan' %}active{% endif %}">
+           Decode
+        </a>
+    </li>
+
+    <li>
+        <a href="{{ url_for('contact') }}"
+           class="{% if request.path == '/contact' %}active{% endif %}">
+           Contact
+        </a>
+    </li>
+    </ul>
+
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+    </div>
+</nav>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+<footer class="credit-line">
+    MADE WITH PERFECTION BY KESHAV PANDEY
+</footer>
+<script>
+function toggleMenu() {
+    document.querySelector(".nav-links").classList.toggle("show");
+}
+</script>
+</body>
+</html>

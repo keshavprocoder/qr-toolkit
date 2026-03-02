@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+
+/* ===== Card Layout ===== */
+.custom-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 40px 36px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+    text-align: center;
+}
+
+/* ===== Form Grid (KEY FIX) ===== */
+.form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;              /* ✅ equal vertical spacing */
+    margin-top: 20px;
+}
+
+/* ===== Input Wrapper ===== */
+.input-group {
+    width: 100%;
+}
+
+/* ===== Inputs (PERFECT ALIGNMENT) ===== */
+.input-group input {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;        /* ✅ equal left-right padding */
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    box-sizing: border-box; /* ⭐ IMPORTANT — fixes shifting */
+    transition: 0.25s;
+    font-size: 14px;
+}
+
+/* focus glow */
+.input-group input:focus {
+    box-shadow: 0 0 0 2px #22c55e;
+}
+
+/* ===== Button ===== */
+.generate-btn {
+    width: 100%;
+    margin-top: 22px;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    background: #00c6ff;
+    transition: 0.25s;
+}
+
+.generate-btn:hover {
+    transform: scale(1.05);
+}
+
+/* ===== QR Image ===== */
+.qr-result img {
+    width: 220px;
+    border-radius: 12px;
+    margin-top: 22px;
+}
+
+.download-btn {
+    margin-top: 15px;
+    background: #16a34a; /* green theme maintained */
+    color: white;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+</style>
+
+<div class="custom-section">
+    
+
+        <h2>Custom Color QR</h2>
+
+<form method="POST" action="/custom">
+
+<div class="form-grid">
+
+    <div class="input-group">
+        <input name="qrdata" placeholder="Enter text or URL">
+    </div>
+
+    <div class="input-group">
+        <input name="fill" placeholder="QR color (e.g. black)">
+    </div>
+
+    <div class="input-group">
+        <input name="back" placeholder="Background color">
+    </div>
+
+</div>
+
+<button class="generate-btn" type="submit">Generate QR</button>
+
+</form>
+
+        </form>
+
+        {% if qr_image %}
+        <div class="qr-result">
+            <img src="data:image/png;base64,{{ qr_image }}">
+
+            <br><br>
+
+            <a download="qr_code.png"
+               href="data:image/png;base64,{{ qr_image }}">
+                <button class="download-btn">
+                    Download QR
+                </button>
+            </a>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}

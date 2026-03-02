@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 style="margin-bottom:25px;">Smart QR Generator</h2>
+
+<form method="POST" action="/">
+
+    <!-- INPUT -->
+    <input 
+        type="text"
+        name="data"
+        placeholder="Enter text or URL..."
+        required
+        style="
+            width: 320px;
+            max-width: 90%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            text-align: center;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.25);
+        "
+    >
+    <br><br>
+
+    <!-- BUTTON -->
+    <button type="submit"
+        style="
+            background: linear-gradient(135deg,#00c6ff,#0072ff);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+            transition: all 0.25s ease;
+        "
+        onmouseover="this.style.transform='scale(1.05)'"
+        onmouseout="this.style.transform='scale(1)'"
+    >
+        Generate QR
+    </button>
+
+</form>
+
+<!-- QR RESULT -->
+{% if qr_image %}
+<div style="
+    margin-top: 35px;
+    padding: 25px;
+    background: rgba(0,0,0,0.35);
+    border-radius: 18px;
+    display: inline-block;
+">
+
+    <h3 style="margin-bottom:15px;">Your QR Code</h3>
+
+    <img 
+        src="data:image/png;base64,{{ qr_image }}"
+        style="
+            background:white;
+            padding:14px;
+            border-radius:14px;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+            max-width: 260px;
+        "
+    >
+
+    <br><br>
+
+    <!-- DOWNLOAD BUTTON -->
+    <a download="qr_code.png"
+       href="data:image/png;base64,{{ qr_image }}"
+       style="text-decoration:none;">
+
+        <button style="
+            background: linear-gradient(135deg,#16a34a,#22c55e);
+            color: white;
+            padding: 12px 26px;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+            transition: all 0.25s ease;
+        "
+        onmouseover="this.style.transform='scale(1.05)'"
+        onmouseout="this.style.transform='scale(1)'">
+
+            Download QR
+
+        </button>
+
+    </a>
+
+</div>
+{% endif %}
+
+<!-- ERROR -->
+{% if error %}
+<div style="
+    margin-top:20px;
+    background: rgba(255,0,0,0.25);
+    padding: 12px 18px;
+    border-radius: 12px;
+">
+    ⚠ {{ error }}
+</div>
+{% endif %}
+
+{% endblock %}
